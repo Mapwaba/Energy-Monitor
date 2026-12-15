@@ -82,7 +82,7 @@ describePg('PostgreSQL 16 + PostGIS 3.4 — W1.7 Live Integration Suite', () => 
     await pool.query(
       `INSERT INTO inventory_catalog_items (organisation_id, sku, name_en, name_fr, tracking_mode, unit_of_measure, is_consumable)
        VALUES ($1, 'LEGACY-DRUM', 'Cable Drum', 'Touret', 'BULK', 'DRUM', false),
-              ($1, 'LEGACY-LEN', 'Fibre 12F', 'Fibre 12F', 'LENGTH_BASED', 'METER', true)`,
+              ($1, 'LEGACY-LEN', 'Fibre 12F', 'Fibre 12F', 'CONSUMABLE', 'METER', true)`,
       [org1Id],
     );
 
@@ -187,6 +187,8 @@ describePg('PostgreSQL 16 + PostGIS 3.4 — W1.7 Live Integration Suite', () => 
   });
 
   it('rejects incompatible legacy LENGTH_BASED + BOX without explicit mapping (W1.8 F-01)', async () => {
+    // Simulate a legacy DB that allowed LENGTH_BASED in tracking_mode before 0002
+    await pool.query(`ALTER TABLE "inventory_catalog_items" DROP CONSTRAINT IF EXISTS "chk_inventory_tracking_mode"`);
     await pool.query(
       `INSERT INTO inventory_catalog_items (organisation_id, sku, name_en, name_fr, tracking_mode, unit_of_measure, is_consumable)
        VALUES ($1, 'LEGACY-LEN-BOX', 'Patch Box', 'Boite Patch', 'LENGTH_BASED', 'BOX', false)`,
