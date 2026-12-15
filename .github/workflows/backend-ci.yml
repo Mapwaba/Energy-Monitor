@@ -1,0 +1,72 @@
+name: Enegry Monitor — Backend & PostgreSQL 16 CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+jobs:
+  backend-ci:
+    name: Typecheck, Unit, API & Live PostgreSQL 16 + PostGIS 3.4 Validation
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: enegry_ci
+          POSTGRES_PASSWORD: enegry_ci_ephemeral_password
+          POSTGRES_DB: enegry_monitor_ci_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U enegry_ci -d enegry_monitor_ci_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.15.0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build @enegry-monitor/database
+        run: pnpm --filter @enegry-monitor/database build
+
+      - name: TypeScript typecheck
+        run: pnpm typecheck
+
+      - name: Stamp disposable database marker (W1.8 F-02)
+        env:
+          PGPASSWORD: enegry_ci_ephemeral_password
+        run: |
+          psql -h localhost -p 5432 -U enegry_ci -d enegry_monitor_ci_test \
+            -c "COMMENT ON DATABASE enegry_monitor_ci_test IS 'ENEGRY_MONITOR_DISPOSABLE_TEST_DB=true';"
+
+      - name: Run database static + live PostgreSQL 16 + PostGIS 3.4 integration tests
+        env:
+          RUN_PG_INTEGRATION: "true"
+          ALLOW_DESTRUCTIVE_TEST_RESET: "true"
+          TEST_DATABASE_URL: postgresql://enegry_ci:enegry_ci_ephemeral_password@localhost:5432/enegry_monitor_ci_test
+        run: pnpm db:test
+
+      - name: Run NestJS backend API, security & tenant-isolation tests
+        run: pnpm --filter @enegry-monitor/api test
+
+      - name: Build backend API
+        run: pnpm --filter @enegry-monitor/api build
