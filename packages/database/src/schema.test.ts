@@ -19,7 +19,7 @@ import {
   MIN_POSTGIS_VERSION,
   DISPOSABLE_DB_MARKER,
   type QueryFn,
-} from './pg.integration.test';
+} from './pg-safety';
 import { SIX_BUSINESS_PILLARS, INITIAL_CI_TAXONOMY } from './seed';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
