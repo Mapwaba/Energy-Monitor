@@ -1,0 +1,8 @@
+flowchart LR
+    Upload["1. XLSX File Upload\n(S3 + import_batches)"] --> Map["2. Column Mapping\n(import_column_mappings)"]
+    Map --> Stage["3. Parse & Stage Rows\n(import_staging_rows)"]
+    Stage --> Validate["4. Row-Level Validation\n- 11-digit CI regex\n- Duplicate detection\n- Category / Pillar check"]
+    Validate --> Preview["5. Preview & Error Report\n(import_validation_results\n+ import_errors)"]
+    Preview -->|Errors found| Fix["User reviews errors\n(Never silent overwrite)"]
+    Preview -->|Confirmed by Admin| Commit["6. Transactional Commit\n(BEGIN ... INSERT CI + Attributes\n+ import_history + audit_events ... COMMIT)"]
+    Commit --> Done["7. Completed Batch\n(Downloadable Report)"]

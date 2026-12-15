@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph Clients["Client Interfaces (Future Workstreams)"]
+        Admin["Admin Web Portal\n(Next.js, FR/EN)"]
+        Mobile["Technician Mobile App\n(React Native + Expo, Offline-First)"]
+    end
+
+    subgraph Backend["NestJS Modular Monolith (apps/api)"]
+        API["REST / GraphQL API + RBAC Guards"]
+        SyncEngine["Offline Sync Coordinator"]
+        ImportWorker["Excel Import Processor\n(BullMQ Worker)"]
+        AuditInterceptor["Audit & Activity Trail"]
+    end
+
+    subgraph DataLayer["Data & Infrastructure Layer"]
+        subgraph PG["PostgreSQL 16 + PostGIS 3.4"]
+            D_ID["A. Identity & Security"]
+            D_ORG["B. Organisation"]
+            D_CMDB["C. CMDB & Assets\n(ci_reference_seq -> VARCHAR(11))"]
+            D_INV["D. Inventory"]
+            D_OPS["E. Field Operations"]
+            D_GIS["F. GPS & GIS (PostGIS)"]
+            D_IMP["G. Excel Import Staging"]
+            D_AUD["H. Audit & Sync"]
+        end
+        Redis["Redis 7\n(BullMQ Queues, Sessions, Cache)"]
+        S3["S3-Compatible Storage\n(XLSX Uploads, Verification Photos)"]
+    end
+
+    Admin --> API
+    Mobile --> API
+    Mobile --> SyncEngine
+    API --> PG
+    API --> Redis
+    API --> S3
+    SyncEngine --> D_AUD
+    SyncEngine --> D_OPS
+    ImportWorker --> D_IMP
+    ImportWorker --> D_CMDB
+    ImportWorker --> S3
+    Redis --> ImportWorker
+    AuditInterceptor --> D_AUD

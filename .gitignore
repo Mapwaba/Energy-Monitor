@@ -15,5 +15,6 @@ build/
 
 # Logs & OS
 *.log
+*.zip
 .DS_Store
 Thumbs.db
