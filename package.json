@@ -5,12 +5,16 @@
   "description": "Enegry Monitor — Field Service Management & CMDB Platform for KingTech Energie SARL",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
+    "build": "pnpm --filter @enegry-monitor/api... build",
+    "build:database": "pnpm --filter @enegry-monitor/database build",
+    "build:api": "pnpm --filter @enegry-monitor/api... build",
+    "api:test": "pnpm --filter @enegry-monitor/api test",
     "db:generate": "pnpm --filter @enegry-monitor/database db:generate",
     "db:migrate": "pnpm --filter @enegry-monitor/database db:migrate",
     "db:seed": "pnpm --filter @enegry-monitor/database db:seed",
     "db:test": "pnpm --filter @enegry-monitor/database test",
     "db:template": "pnpm --filter @enegry-monitor/database db:template",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm --filter @enegry-monitor/database build && pnpm -r typecheck"
   },
   "devDependencies": {
     "typescript": "^5.7.3"

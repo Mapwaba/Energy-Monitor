@@ -2,10 +2,11 @@
   "name": "@enegry-monitor/api",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
+  "main": "./dist/main.js",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "pnpm --filter \"@enegry-monitor/api^...\" build && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm --filter \"@enegry-monitor/api^...\" build && tsc --noEmit -p tsconfig.json",
+    "start": "node dist/main.js",
     "start:dev": "tsx watch src/main.ts",
     "test": "vitest run"
   },
