@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GIS &amp; Network Assets Map — Energy Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#230F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#402100',
+        'light-on-tertiary-container': '#B6865A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#7A91B7',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#F2BC8B',
+        'dark-on-tertiary': '#492904',
+        'dark-tertiary-container': '#402100',
+        'dark-on-tertiary-container': '#B6865A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Responsive Navigation Rail (Sibling parity with AdminOperations.html & CmdbRegistry.html) -->
+    <aside class="w-full lg:w-60 lg:min-h-[1024px] shrink-0 bg-light-primary text-light-on-primary p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-secondary text-light-on-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            </span>
+            <div>
+              <div class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Energy Monitor</div>
+              <div class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Operations &amp; FSM</div>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="#operations" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span data-i18n="navOps" data-design-text-token="label-lg">Operations</span>
+          </a>
+          <a href="#dispatch" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+            <span data-i18n="navWO" data-design-text-token="label-lg">Work Orders</span>
+          </a>
+          <a href="#gis" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-i18n="navGIS" data-design-text-token="label-lg">GIS &amp; Assets</span>
+          </a>
+          <a href="#cmdb" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+            <span data-i18n="navCMDB" data-design-text-token="label-lg">CMDB Registry</span>
+          </a>
+          <a href="#inventory" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="navInv" data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="#qa" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+            <span data-i18n="navQA" data-design-text-token="label-lg">QA &amp; Incidents</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-primary-container">
+        <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">A. Ndiaye</span>
+        <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Operations Manager · RBAC</span>
+      </div>
+    </aside>
+
+    <!-- Main GIS & Assets Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl max-w-[1280px] flex flex-col gap-gutter-lg">
+
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" data-i18n="pageTitle" class="font-headline text-headline-lg text-light-on-surface">GIS &amp; network assets</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-i18n="pageSub" data-design-text-token="body-md">
+            Live technician GPS, cabinets, central offices, BTS towers, and fibre routes
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-xs gap-gutter-xs" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="en" class="gis-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">EN</button>
+            <button type="button" data-lang="fr" class="gis-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm">FR</button>
+          </div>
+
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-i18n="gpsLive" data-design-text-token="label-sm">16 technicians live</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Asset Category Layer Filter -->
+      <section aria-label="Map layer filter" class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" data-layer="all" class="layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">All Layers</button>
+        <button type="button" data-layer="cab" class="layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">CAB · Cabinets (186)</button>
+        <button type="button" data-layer="bts" class="layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">BTS · Towers (42)</button>
+        <button type="button" data-layer="irve" class="layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">IRVE · Chargers (28)</button>
+        <button type="button" data-layer="tech" class="layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Field Techs (16)</button>
+      </section>
+
+      <!-- Main Split: Interactive GIS Map (8 cols) + Asset Inspector (4 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- GIS Map Canvas -->
+        <article class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="relative w-full h-[460px] rounded-sm border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <!-- Subtle GIS Grid & Fibre Route Overlay -->
+            <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 460" fill="none" aria-hidden="true">
+              <path d="M0 115 H800 M0 230 H800 M0 345 H800 M200 0 V460 M400 0 V460 M600 0 V460" stroke="#C4C6CF" stroke-width="1" stroke-dasharray="4 4"></path>
+              <!-- Fibre Backbone Route -->
+              <path d="M120 340 L290 210 L490 245 L660 120" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"></path>
+              <path d="M290 210 L350 95" stroke="#15803D" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            </svg>
+
+            <!-- Zone Labels -->
+            <span class="absolute top-3 left-4 font-mono text-label-sm text-light-on-surface-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs rounded-sm border border-light-outline-variant">Plateau Zone B · 14.6928, -17.4467</span>
+
+            <!-- Map Controls -->
+            <div class="absolute top-3 right-3 flex flex-col gap-gutter-xs">
+              <button type="button" aria-label="Zoom in" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+              <button type="button" aria-label="Zoom out" class="w-8 h-8 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+            </div>
+
+            <!-- Interactive Asset Pins -->
+            <button type="button" data-pin="cab" data-id="KTG7F2K" data-ci="00000048291" data-title="Optical Cabinet 144F" data-status="Operational" data-zone="Plateau Zone B" data-tech="M. Diallo (On Site · WO-4082)" class="map-pin absolute left-[33%] top-[41%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary border border-light-on-secondary font-mono text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">router</span>
+              <span>KTG7F2K</span>
+            </button>
+
+            <button type="button" data-pin="bts" data-id="KTG9B1M" data-ci="00000050112" data-title="5G Sector Tower BTS-09" data-status="Outage · Blocked" data-zone="Zone Industrielle" data-tech="F. Bamba (En route · WO-4091)" class="map-pin absolute left-[78%] top-[24%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error text-light-on-error border border-light-on-error font-mono text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cell_tower</span>
+              <span>KTG9B1M</span>
+            </button>
+
+            <button type="button" data-pin="irve" data-id="KTG8V1C" data-ci="00000048310" data-title="22kW EV Charger Hub" data-status="Commissioning" data-zone="Almadies Hub" data-tech="S. Kouyaté (QA Review · WO-4085)" class="map-pin absolute left-[18%] top-[70%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-success text-on-success border border-on-success font-mono text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ev_station</span>
+              <span>KTG8V1C</span>
+            </button>
+
+            <button type="button" data-pin="tech" data-id="TECH-08" data-ci="M. Diallo" data-title="Technician · Zebra TC52" data-status="On Shift · 120m to CAB" data-zone="Plateau Zone B" data-tech="Active WO-4082" class="map-pin absolute left-[45%] top-[53%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-light-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">person_pin_circle</span>
+              <span>M. Diallo</span>
+            </button>
+          </div>
+
+          <!-- Map Legend -->
+          <footer class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-light-on-surface-variant">
+              <span class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-sm bg-light-secondary" aria-hidden="true"></span>Active / Fibre Route</span>
+              <span class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-sm bg-success" aria-hidden="true"></span>Operational / IRVE</span>
+              <span class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-sm bg-light-error" aria-hidden="true"></span>Outage / Blocked</span>
+              <span class="flex items-center gap-gutter-xs"><span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>Live Technician GPS</span>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">325 km fibre · 186 CAB</span>
+          </footer>
+        </article>
+
+        <!-- Selected Map Pin Inspector (4 cols) -->
+        <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div>
+                <span id="pin-id" class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">KTG7F2K · CI 00000048291</span>
+                <h2 id="pin-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Optical Cabinet 144F</h2>
+              </div>
+              <span id="pin-status" class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Operational</span>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-sm font-body text-body-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt class="text-light-on-surface-variant">Zone</dt>
+                <dd id="pin-zone" class="text-light-on-surface">Plateau Zone B</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt class="text-light-on-surface-variant">Assigned Tech</dt>
+                <dd id="pin-tech" class="text-light-on-surface">M. Diallo (On Site)</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <dt class="text-light-on-surface-variant">GPS Geofence</dt>
+                <dd class="font-mono text-mono-md text-success tabular-nums">Verified · 18m</dd>
+              </div>
+            </dl>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <button type="button" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg">
+              <span data-i18n="dispatchHere" data-design-text-token="label-lg">Dispatch work order</span>
+            </button>
+            <button type="button" class="w-full px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+              <span data-i18n="openCmdb" data-design-text-token="label-lg">Open in CMDB</span>
+            </button>
+          </footer>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const layerBtns = document.querySelectorAll('.layer-btn');
+      const pins = document.querySelectorAll('.map-pin');
+
+      layerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.layer;
+          layerBtns.forEach((b) => {
+            b.className = b.dataset.layer === target
+              ? 'layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'layer-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low';
+          });
+          pins.forEach((p) => {
+            if (target === 'all' || p.dataset.pin === target) {
+              p.removeAttribute('hidden');
+            } else {
+              p.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const pinId = document.getElementById('pin-id');
+      const pinTitle = document.getElementById('pin-title');
+      const pinStatus = document.getElementById('pin-status');
+      const pinZone = document.getElementById('pin-zone');
+      const pinTech = document.getElementById('pin-tech');
+
+      pins.forEach((p) => {
+        p.addEventListener('click', () => {
+          pinId.textContent = `${p.dataset.id} · CI ${p.dataset.ci}`;
+          pinTitle.textContent = p.dataset.title;
+          pinStatus.textContent = p.dataset.status;
+          pinZone.textContent = p.dataset.zone;
+          pinTech.textContent = p.dataset.tech;
+        });
+      });
+
+      const i18n = {
+        en: {
+          navOps: 'Operations', navWO: 'Work Orders', navGIS: 'GIS & Assets',
+          navCMDB: 'CMDB Registry', navInv: 'Inventory', navQA: 'QA & Incidents',
+          pageTitle: 'GIS & network assets',
+          pageSub: 'Live technician GPS, cabinets, central offices, BTS towers, and fibre routes',
+          gpsLive: '16 technicians live',
+          dispatchHere: 'Dispatch work order', openCmdb: 'Open in CMDB'
+        },
+        fr: {
+          navOps: 'Opérations', navWO: 'Ordres de travail', navGIS: 'SIG & Actifs',
+          navCMDB: 'Registre CMDB', navInv: 'Inventaire', navQA: 'Qualité & Incidents',
+          pageTitle: 'SIG & actifs réseau',
+          pageSub: 'GPS techniciens en direct, armoires, centraux, pylônes BTS et routes fibre',
+          gpsLive: '16 techniciens en ligne',
+          dispatchHere: 'Créer un ordre ici', openCmdb: 'Ouvrir dans CMDB'
+        }
+      };
+
+      const langBtns = document.querySelectorAll('.gis-lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          langBtns.forEach((b) => {
+            b.className = b.dataset.lang === lang
+              ? 'gis-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'gis-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm';
+          });
+          const dict = i18n[lang] || i18n.en;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.dataset.i18n;
+            if (dict[key]) el.textContent = dict[key];
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

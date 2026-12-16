@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisor QA &amp; Incident Escalation — Energy Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#230F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#402100',
+        'light-on-tertiary-container': '#B6865A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#7A91B7',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#F2BC8B',
+        'dark-on-tertiary': '#492904',
+        'dark-tertiary-container': '#402100',
+        'dark-on-tertiary-container': '#B6865A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Responsive Navigation Rail (Sibling parity) -->
+    <aside class="w-full lg:w-60 lg:min-h-[1024px] shrink-0 bg-light-primary text-light-on-primary p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Energy Monitor</div>
+            <div class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Operations &amp; FSM</div>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="#operations" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span data-i18n="navOps" data-design-text-token="label-lg">Operations</span>
+          </a>
+          <a href="#dispatch" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment</span>
+            <span data-i18n="navWO" data-design-text-token="label-lg">Work Orders</span>
+          </a>
+          <a href="#gis" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-i18n="navGIS" data-design-text-token="label-lg">GIS &amp; Assets</span>
+          </a>
+          <a href="#cmdb" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+            <span data-i18n="navCMDB" data-design-text-token="label-lg">CMDB Registry</span>
+          </a>
+          <a href="#inventory" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="navInv" data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="#qa" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+            <span data-i18n="navQA" data-design-text-token="label-lg">QA &amp; Incidents</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-primary-container">
+        <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">A. Ndiaye</span>
+        <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Operations Manager · RBAC</span>
+      </div>
+    </aside>
+
+    <!-- Main QA & Incidents Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl max-w-[1280px] flex flex-col gap-gutter-lg">
+
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" data-i18n="pageTitle" class="font-headline text-headline-lg text-light-on-surface">Supervisor QA &amp; incidents</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-i18n="pageSub" data-design-text-token="body-md">
+            Verify field evidence, approve technical tests, and escalate SLA outages
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-xs gap-gutter-xs" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="en" class="qa-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">EN</button>
+            <button type="button" data-lang="fr" class="qa-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm">FR</button>
+          </div>
+
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-error" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">2 critical SLA alerts</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Queue Filter Tabs -->
+      <section aria-label="QA and incident filter" class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" data-filter="all" class="qa-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">All Items (4)</button>
+        <button type="button" data-filter="qa" class="qa-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Pending QA (2)</button>
+        <button type="button" data-filter="incident" class="qa-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">Critical Incidents (2)</button>
+      </section>
+
+      <!-- Main Split: Queue Table (7 cols) + Evidence Inspector (5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- Verification & Incident Queue -->
+        <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface" data-i18n="queueTitle" data-design-text-token="title-md">Verification &amp; escalation queue</h2>
+            <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">14 Dec 2026</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm" id="qa-list">
+            <!-- Item 1: Pending QA (Selected) -->
+            <div data-kind="qa" class="qa-item p-gutter-md rounded-sm border border-light-secondary bg-light-surface-container-low flex flex-col gap-gutter-xs cursor-pointer">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums">WO-4082 · KTG7F2K</span>
+                <span id="wo4082-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Pending QA</span>
+              </div>
+              <div class="font-title text-title-md text-light-on-surface">24F Splice &amp; OTDR Verification</div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Fibre Optics · M. Diallo</span>
+                <span class="font-mono text-mono-md text-success tabular-nums">OTDR -0.18 dB</span>
+              </div>
+            </div>
+
+            <!-- Item 2: Pending QA -->
+            <div data-kind="qa" class="qa-item p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-primary tabular-nums">WO-4085 · KTG8V1C</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Pending QA</span>
+              </div>
+              <div class="font-title text-title-md text-light-on-surface">22kW EV Charger Commissioning</div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>IRVE / EV · S. Kouyaté</span>
+                <span class="font-mono text-mono-md text-success tabular-nums">Earth 1.8 Ω</span>
+              </div>
+            </div>
+
+            <!-- Item 3: Critical Incident -->
+            <div data-kind="incident" class="qa-item p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-error tabular-nums">INC-904 · KTG9B1M</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">P1 · 00:42 SLA</span>
+              </div>
+              <div class="font-title text-title-md text-light-on-surface">5G Sector Outage · Rectifier Fault</div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>BTS Networks · F. Bamba</span>
+                <span class="font-mono text-mono-md text-light-error tabular-nums">1,420 subs impacted</span>
+              </div>
+            </div>
+
+            <!-- Item 4: Critical Incident -->
+            <div data-kind="incident" class="qa-item p-gutter-md rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-gutter-xs cursor-pointer hover:bg-light-surface-container-low">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-md text-light-error tabular-nums">INC-907 · KTG3E4P</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">P2 · 01:55 SLA</span>
+              </div>
+              <div class="font-title text-title-md text-light-on-surface">LV Feeder Breaker Trip · Zone Ind.</div>
+              <div class="flex items-center justify-between font-body text-body-md text-light-on-surface-variant">
+                <span>Electricity · I. Traoré</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Dispatched</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Evidence & Approval Inspector (5 cols) -->
+        <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div>
+                <span class="font-mono text-mono-md text-light-secondary tabular-nums" data-design-text-token="mono-md">WO-4082 · CI 00000048291</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Evidence inspection</h2>
+              </div>
+              <span id="inspector-status" class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending QA</span>
+            </header>
+
+            <!-- Before / After Photos -->
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <figure class="flex flex-col gap-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4IyQCRgcGMyFtrFBBFvHIApTK6JqmTyT_c6mXpOYO_EzM4j0cVQr8zHPsVmxMGYcOOyLZ49anl6dWvAtM3tmUr2qX8_xsctTTViehQrrZsdgOWSji2crsgvtFlyzmBqbtUSi_wx2MeYUhHOjdUnYwHhvOtUBrlqerlRkVaRWzPUes3FjxL6RQwrpNDH8yqOqSDrZN5s4Mp7G4U1ZnKxYgiuNmd5k0ocvocwiqozeH2iMFGVBp2enDaQ" alt="Cabinet before splice" class="w-full h-28 object-cover rounded-sm border border-light-outline-variant">
+                <figcaption class="font-label text-label-sm text-light-on-surface-variant">Before · 09:12</figcaption>
+              </figure>
+              <figure class="flex flex-col gap-gutter-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBG_1EOkJJBgx_Dedd1zMRll9RZdtIZlodxAcJtLAsPfCpgSek1ROX4xLvG9HreBgXUOwx9g8LlQ2WJyl8AXULLU1DAIsXtCWU5CROTuQz4l6WgTXtCjSKvUnBWCm5AIongIfWo_sQcwB6WWGzCXK7FSIv26wKRzo_UERTW3S8VyYlWNRzC8b-pXVYn2qt4L7yhnG_tehvXp6TVgpaf9ifyti000C4-qhByOOX-zi1CKHKdJdFKmymO" alt="Cabinet after splice" class="w-full h-28 object-cover rounded-sm border border-light-outline-variant">
+                <figcaption class="font-label text-label-sm text-success">After · 10:34</figcaption>
+              </figure>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-xs font-body text-body-md pt-gutter-xs border-t border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <dt class="text-light-on-surface-variant">OTDR Avg Loss</dt>
+                <dd class="font-mono text-mono-md text-success tabular-nums">-0.18 dB (Pass ≤ 0.30)</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-light-on-surface-variant">Checklist</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">4 / 4 verified</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-light-on-surface-variant">Materials</dt>
+                <dd class="font-mono text-mono-md text-light-on-surface tabular-nums">24m 12F · 4x SC/APC</dd>
+              </div>
+            </dl>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-2 gap-gutter-sm">
+            <button id="approve-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-success text-on-success font-label text-label-lg">
+              <span data-i18n="approveBtn" data-design-text-token="label-lg">Approve</span>
+            </button>
+            <button id="rework-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-error text-light-error font-label text-label-lg hover:bg-light-error-container">
+              <span data-i18n="reworkBtn" data-design-text-token="label-lg">Request rework</span>
+            </button>
+          </footer>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('.qa-filter-btn');
+      const items = document.querySelectorAll('#qa-list .qa-item');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.className = b.dataset.filter === f
+              ? 'qa-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'qa-filter-btn px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low';
+          });
+          items.forEach((it) => {
+            if (f === 'all' || it.dataset.kind === f) {
+              it.removeAttribute('hidden');
+            } else {
+              it.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const approveBtn = document.getElementById('approve-btn');
+      const reworkBtn = document.getElementById('rework-btn');
+      const inspStatus = document.getElementById('inspector-status');
+      const woBadge = document.getElementById('wo4082-badge');
+
+      approveBtn.addEventListener('click', () => {
+        inspStatus.textContent = 'Approved';
+        inspStatus.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm';
+        woBadge.textContent = 'Approved';
+        woBadge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm';
+      });
+
+      reworkBtn.addEventListener('click', () => {
+        inspStatus.textContent = 'Rework Sent';
+        inspStatus.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm';
+        woBadge.textContent = 'Rework Sent';
+        woBadge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm';
+      });
+
+      const i18n = {
+        en: {
+          navOps: 'Operations', navWO: 'Work Orders', navGIS: 'GIS & Assets',
+          navCMDB: 'CMDB Registry', navInv: 'Inventory', navQA: 'QA & Incidents',
+          pageTitle: 'Supervisor QA & incidents',
+          pageSub: 'Verify field evidence, approve technical tests, and escalate SLA outages',
+          queueTitle: 'Verification & escalation queue',
+          approveBtn: 'Approve', reworkBtn: 'Request rework'
+        },
+        fr: {
+          navOps: 'Opérations', navWO: 'Ordres de travail', navGIS: 'SIG & Actifs',
+          navCMDB: 'Registre CMDB', navInv: 'Inventaire', navQA: 'Qualité & Incidents',
+          pageTitle: 'Qualité QA & incidents',
+          pageSub: 'Vérifier les preuves terrain, valider les tests et escalader les pannes SLA',
+          queueTitle: 'File de validation & escalade',
+          approveBtn: 'Approuver', reworkBtn: 'Reprise requise'
+        }
+      };
+
+      const langBtns = document.querySelectorAll('.qa-lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.lang;
+          langBtns.forEach((b) => {
+            b.className = b.dataset.lang === lang
+              ? 'qa-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'qa-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm';
+          });
+          const dict = i18n[lang] || i18n.en;
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.dataset.i18n;
+            if (dict[key]) el.textContent = dict[key];
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

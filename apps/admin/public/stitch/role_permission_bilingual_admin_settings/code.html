@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role, Permission &amp; Bilingual Admin Settings — Energy Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#230F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#402100',
+        'light-on-tertiary-container': '#B6865A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#7A91B7',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#F2BC8B',
+        'dark-on-tertiary': '#492904',
+        'dark-tertiary-container': '#402100',
+        'dark-on-tertiary-container': '#B6865A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Responsive Navigation Rail (Sibling parity) -->
+    <aside class="w-full lg:w-60 lg:min-h-[1024px] shrink-0 bg-light-primary text-light-on-primary p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-md" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          </span>
+          <div>
+            <div class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Energy Monitor</div>
+            <div class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Operations &amp; FSM</div>
+          </div>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="#operations" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+            <span data-i18n="navOps" data-design-text-token="label-lg">Operations</span>
+          </a>
+          <a href="#gis" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+            <span data-i18n="navGIS" data-design-text-token="label-lg">GIS &amp; Assets</span>
+          </a>
+          <a href="#cmdb" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+            <span data-i18n="navCMDB" data-design-text-token="label-lg">CMDB Registry</span>
+          </a>
+          <a href="#inventory" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-i18n="navInv" data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="#qa" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm text-light-on-primary hover:bg-light-primary-container font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+            <span data-i18n="navQA" data-design-text-token="label-lg">QA &amp; Incidents</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span data-i18n="navSettings" data-design-text-token="label-lg">Settings &amp; RBAC</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-primary-container">
+        <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">A. Ndiaye</span>
+        <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Operations Manager · RBAC</span>
+      </div>
+    </aside>
+
+    <!-- Main Admin Settings Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl max-w-[1280px] flex flex-col gap-gutter-lg">
+
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" data-i18n="pageTitle" class="font-headline text-headline-lg text-light-on-surface">Role, permission &amp; bilingual settings</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-i18n="pageSub" data-design-text-token="body-md">
+            RBAC access matrix, FR/EN workspace defaults, and offline field policy
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-sm border border-light-outline-variant bg-light-surface-container-low p-gutter-xs gap-gutter-xs" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="en" class="set-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">EN</button>
+            <button type="button" data-lang="fr" class="set-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm">FR</button>
+          </div>
+
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">history</span>
+            <span data-i18n="auditBtn" data-design-text-token="label-lg">Export audit log</span>
+          </button>
+
+          <button id="save-settings-btn" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-secondary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span id="save-settings-label" data-i18n="saveBtn" data-design-text-token="label-lg">Save policy</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Split: RBAC Matrix (8 cols) + Bilingual & Field Policy (4 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+        <!-- RBAC Permission Matrix -->
+        <article class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface" data-i18n="rbacTitle" data-design-text-token="title-md">Role-based access control</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="rbacSub" data-design-text-token="body-md">Toggle module permissions per operational role</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">4 Roles · 18 Users</span>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-gutter-sm pr-gutter-md">Role</th>
+                  <th class="py-gutter-sm px-gutter-sm text-center">Dispatch &amp; WO</th>
+                  <th class="py-gutter-sm px-gutter-sm text-center">QA &amp; Incidents</th>
+                  <th class="py-gutter-sm px-gutter-sm text-center">CMDB &amp; Stock</th>
+                  <th class="py-gutter-sm pl-gutter-sm text-center">RBAC Admin</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="font-title text-title-md text-light-on-surface">Operations Manager</div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">2 users · Full oversight</div>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Operations Manager Dispatch" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Operations Manager QA" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Operations Manager CMDB" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Operations Manager RBAC" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="font-title text-title-md text-light-on-surface">Field Supervisor</div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">3 users · QA &amp; Dispatch</div>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Supervisor Dispatch" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Supervisor QA" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Supervisor CMDB" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Supervisor RBAC" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-outline-variant p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest"></span></button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="font-title text-title-md text-light-on-surface">Warehouse Lead</div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">2 users · Stock &amp; Vans</div>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Warehouse Dispatch" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-outline-variant p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Warehouse QA" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-outline-variant p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Warehouse CMDB" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Warehouse RBAC" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-outline-variant p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest"></span></button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="font-title text-title-md text-light-on-surface">Field Technician</div>
+                    <div class="font-label text-label-sm text-light-on-surface-variant">11 users · Mobile Scanner</div>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Technician Dispatch" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Technician QA" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-outline-variant p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest"></span></button>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Technician Stock" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-center">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Technician RBAC" class="perm-toggle relative inline-flex h-6 w-11 items-center rounded-full bg-light-outline-variant p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-surface-container-lowest"></span></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Bilingual & Offline Field Policy (4 cols) -->
+        <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface" data-i18n="bilingualTitle" data-design-text-token="title-md">Bilingual &amp; field policy</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="bilingualSub" data-design-text-token="body-md">Localization and evidence rules</p>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="default-locale-select" class="font-label text-label-sm text-light-on-surface-variant" data-i18n="defaultLocaleLabel">Default portal language</label>
+            <select id="default-locale-select" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-0">
+              <option value="fr" selected>Français (FR) — Primary</option>
+              <option value="en">English (EN)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant">
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-i18n="preserveNotes" data-design-text-token="title-md">Preserve field notes</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-i18n="preserveSub" data-design-text-token="body-md">Keep original FR/EN text untranslated</div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Preserve original field notes" class="perm-toggle relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-i18n="gpsCheck" data-design-text-token="title-md">Require GPS check-in</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-i18n="gpsSub" data-design-text-token="body-md">Verify site coordinates before WO start</div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Require GPS check-in" class="perm-toggle relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+            </div>
+
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <div class="font-title text-title-md text-light-on-surface" data-i18n="photoReq" data-design-text-token="title-md">Before / After photos</div>
+                <div class="font-body text-body-md text-light-on-surface-variant" data-i18n="photoSub" data-design-text-token="body-md">Mandatory for QA sign-off</div>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Mandatory Before and After photos" class="perm-toggle relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-light-secondary p-gutter-xs"><span class="inline-block h-4 w-4 rounded-full bg-light-on-secondary translate-x-5"></span></button>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="ciLockLabel" data-design-text-token="label-sm">11-digit CI lock</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-i18n="enforcedBadge" data-design-text-token="label-sm">Enforced</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          pageTitle: 'Role, permission & bilingual settings',
+          pageSub: 'RBAC access matrix, FR/EN workspace defaults, and offline field policy',
+          auditBtn: 'Export audit log',
+          saveBtn: 'Save policy',
+          savedBtn: 'Policy saved',
+          rbacTitle: 'Role-based access control',
+          rbacSub: 'Toggle module permissions per operational role',
+          bilingualTitle: 'Bilingual & field policy',
+          bilingualSub: 'Localization and evidence rules',
+          defaultLocaleLabel: 'Default portal language',
+          preserveNotes: 'Preserve field notes',
+          preserveSub: 'Keep original FR/EN text untranslated',
+          gpsCheck: 'Require GPS check-in',
+          gpsSub: 'Verify site coordinates before WO start',
+          photoReq: 'Before / After photos',
+          photoSub: 'Mandatory for QA sign-off',
+          ciLockLabel: '11-digit CI lock',
+          enforcedBadge: 'Enforced',
+          navOps: 'Operations',
+          navGIS: 'GIS & Assets',
+          navCMDB: 'CMDB Registry',
+          navInv: 'Inventory',
+          navQA: 'QA & Incidents',
+          navSettings: 'Settings & RBAC'
+        },
+        fr: {
+          pageTitle: 'Rôles, permissions & langue',
+          pageSub: 'Matrice RBAC, paramètres FR/EN et règles terrain hors ligne',
+          auditBtn: 'Exporter journal',
+          saveBtn: 'Enregistrer',
+          savedBtn: 'Enregistré',
+          rbacTitle: 'Contrôle d’accès par rôle',
+          rbacSub: 'Activer les modules par profil opérationnel',
+          bilingualTitle: 'Langue & règles terrain',
+          bilingualSub: 'Localisation et preuves photo',
+          defaultLocaleLabel: 'Langue par défaut du portail',
+          preserveNotes: 'Conserver les notes terrain',
+          preserveSub: 'Garder le texte FR/EN d’origine intact',
+          gpsCheck: 'Pointage GPS requis',
+          gpsSub: 'Vérifier la position avant ouverture OT',
+          photoReq: 'Photos Avant / Après',
+          photoSub: 'Obligatoires pour validation QA',
+          ciLockLabel: 'Verrouillage CI 11 chiffres',
+          enforcedBadge: 'Actif',
+          navOps: 'Opérations',
+          navGIS: 'SIG & Actifs',
+          navCMDB: 'Registre CMDB',
+          navInv: 'Stock',
+          navQA: 'QA & Incidents',
+          navSettings: 'Paramètres & RBAC'
+        }
+      };
+
+      let lang = 'en';
+
+      // Interactive permission toggles
+      document.querySelectorAll('.perm-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const checked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          toggle.setAttribute('aria-checked', String(next));
+          const knob = toggle.querySelector('span');
+          if (next) {
+            toggle.classList.remove('bg-light-outline-variant');
+            toggle.classList.add('bg-light-secondary');
+            knob.classList.remove('bg-light-surface-container-lowest');
+            knob.classList.add('bg-light-on-secondary', 'translate-x-5');
+          } else {
+            toggle.classList.remove('bg-light-secondary');
+            toggle.classList.add('bg-light-outline-variant');
+            knob.classList.remove('bg-light-on-secondary', 'translate-x-5');
+            knob.classList.add('bg-light-surface-container-lowest');
+          }
+        });
+      });
+
+      // Save button feedback
+      const saveBtn = document.getElementById('save-settings-btn');
+      const saveLabel = document.getElementById('save-settings-label');
+      saveBtn.addEventListener('click', function () {
+        saveLabel.textContent = i18n[lang].savedBtn;
+        setTimeout(function () {
+          saveLabel.textContent = i18n[lang].saveBtn;
+        }, 1800);
+      });
+
+      // Bilingual switcher
+      document.querySelectorAll('.set-lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lang = btn.dataset.lang;
+          document.querySelectorAll('.set-lang-btn').forEach(function (b) {
+            const active = b.dataset.lang === lang;
+            b.className = active
+              ? 'set-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'set-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm';
+          });
+          const dict = i18n[lang];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.dataset.i18n;
+            if (dict[key]) el.textContent = dict[key];
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
