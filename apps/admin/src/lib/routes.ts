@@ -1,5 +1,6 @@
 export type AdminRouteKey =
   | 'operations'
+  | 'work-orders'
   | 'planning'
   | 'gis'
   | 'cmdb'
@@ -86,7 +87,7 @@ export function resolveStitchNavElement(el: Element): { path: string | null; isW
   const href = (el.getAttribute('href') ?? '').toLowerCase();
 
   if (i18nKey === 'navWO') {
-    return { path: null, isWorkOrders: true };
+    return { path: '/work-orders', isWorkOrders: true };
   }
   if (i18nKey === 'navPlan') {
     return { path: '/planning', isWorkOrders: false };

@@ -33,6 +33,25 @@ const RESPONSIVE_SHELL_CSS = `
     width: 100% !important;
     min-width: 0 !important;
     flex: 1 1 0% !important;
+    animation: emContentFadeIn 180ms ease-out both;
+  }
+
+  @keyframes emContentFadeIn {
+    from { opacity: 0; transform: translateY(3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  aside nav a, button, select {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body > div[data-stitch-vh] > main,
+    body > div[data-stitch-vh] > aside[data-stitch-vh],
+    aside nav a, button, select {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 
   /* Prevent grid/flex children from causing horizontal overflow */
@@ -267,11 +286,7 @@ export function StitchScreen({ routeKey }: StitchScreenProps) {
       // Close mobile drawer after selecting a module
       doc.body.classList.remove('em-drawer-open');
 
-      const { path: nextPath, isWorkOrders } = resolveStitchNavElement(navLink);
-      if (isWorkOrders) {
-        event.preventDefault();
-        return;
-      }
+      const { path: nextPath } = resolveStitchNavElement(navLink);
       if (nextPath) {
         event.preventDefault();
         if (nextPath !== route.path) {
