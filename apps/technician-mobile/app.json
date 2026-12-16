@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Enegry Monitor Technician",
+    "slug": "enegry-monitor-technician",
+    "version": "0.1.0",
+    "orientation": "default",
+    "scheme": "enegry-technician",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.kingtech.enegrymonitor.technician",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.kingtech.enegrymonitor.technician"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

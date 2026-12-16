@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Order Report &amp; Customer Sign-Off — Energy Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#7A91B7',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#4069F2',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#230F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#402100',
+        'light-on-tertiary-container': '#B6865A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#7A91B7',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0040CB',
+        'dark-on-secondary-container': '#B2C0FF',
+        'dark-tertiary': '#F2BC8B',
+        'dark-on-tertiary': '#492904',
+        'dark-tertiary-container': '#402100',
+        'dark-on-tertiary-container': '#B6865A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Outfit:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col justify-between bg-light-surface max-w-[430px] mx-auto border-x border-light-outline-variant" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#back" aria-label="Back to work order checklist" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-primary-container text-light-on-primary hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <div class="font-headline text-title-md text-light-on-primary" data-i18n="headerTitle" data-design-text-token="title-md">Work order sign-off</div>
+          <div class="font-mono text-label-sm text-light-on-primary-container tabular-nums" data-design-text-token="label-sm">WO-4082 · KTG7F2K</div>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center rounded-sm bg-light-primary-container p-gutter-xs gap-gutter-xs" role="group" aria-label="Language switcher">
+        <button type="button" data-lang="en" class="wo-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm">EN</button>
+        <button type="button" data-lang="fr" class="wo-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-primary font-label text-label-sm">FR</button>
+      </div>
+    </header>
+
+    <!-- Main Report & Signature Body -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Work Order Summary Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-xs border-b border-light-outline-variant">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cabinet KTG7F2K</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Plateau Hub · Fibre Optics</p>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-i18n="checklistBadge" data-design-text-token="label-sm">4 / 4 Verified</span>
+        </header>
+
+        <!-- Evidence Thumbnails -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAoFyHQT0dERz5U4Tz5TrH5O9Iv7ROHqFhV4HLgESc-2fNEAnCUriC_Pd3-kTwZkJ-XeieB9gj797x8TtgNF5PZjxCUG4XeO_bGjVNIfJa_O2_OBDK1CG0CFYC6lrVQ-vohc6niVgo5D3xea-2Hu4R2xUePlC5nnNAxjrbdk1jaWI3Q63BEAUkycaVoqFKOYf-17ydT1F2Ommk5S3nPMqEkNGiyWdhzusPz4LnH4uzUoPn3LmT3J7iQRA" alt="Cabinet before work" class="w-full h-20 object-cover rounded-sm border border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="beforeLabel" data-design-text-token="label-sm">Before · 08:14</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBG_1EOkJJBgx_Dedd1zMRll9RZdtIZlodxAcJtLAsPfCpgSek1ROX4xLvG9HreBgXUOwx9g8LlQ2WJyl8AXULLU1DAIsXtCWU5CROTuQz4l6WgTXtCjSKvUnBWCm5AIongIfWo_sQcwB6WWGzCXK7FSIv26wKRzo_UERTW3S8VyYlWNRzC8b-pXVYn2qt4L7yhnG_tehvXp6TVgpaf9ifyti000C4-qhByOOX-zi1CKHKdJdFKmymO" alt="Cabinet after work" class="w-full h-20 object-cover rounded-sm border border-light-outline-variant">
+            <span class="font-label text-label-sm text-success" data-i18n="afterLabel" data-design-text-token="label-sm">After · 10:28</span>
+          </div>
+        </div>
+
+        <!-- Consumed Stock Summary -->
+        <div class="pt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="stockUsedLabel" data-design-text-token="label-sm">Stock used</span>
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">24 m 12F · 4 SC/APC</span>
+        </div>
+
+        <!-- Preserved Field Note -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="notesLabel" data-design-text-token="label-sm">Field note (original preserved)</span>
+          <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Soudure 12F OK, test OTDR -18.4 dBm conforme.</p>
+        </div>
+      </section>
+
+      <!-- Customer / Site Contact Sign-Off Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md text-light-on-surface" data-i18n="signTitle" data-design-text-token="title-md">Customer sign-off</h2>
+          <span id="sig-status-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="sigPending" data-design-text-token="label-sm">Signature required</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="client-name-input" class="font-label text-label-sm text-light-on-surface-variant" data-i18n="clientLabel">Site contact name</label>
+          <input id="client-name-input" type="text" value="O. Faye · Site Supervisor" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-0">
+        </div>
+
+        <!-- Interactive Signature Canvas -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-i18n="drawHint" data-design-text-token="label-sm">Sign inside box</span>
+            <button id="clear-sig-btn" type="button" class="font-label text-label-sm text-light-secondary underline" data-i18n="clearBtn">Clear</button>
+          </div>
+          <canvas id="sig-canvas" width="340" height="120" class="w-full h-28 rounded-sm border border-light-outline-variant bg-light-surface-container-low touch-none cursor-crosshair"></canvas>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Dock -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+      <!-- COMPONENT: button-primary -->
+      <button id="complete-wo-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary-container">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+        <span id="complete-wo-label" data-i18n="completeBtn" data-design-text-token="label-lg">Complete &amp; queue sync</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let lang = 'en';
+      let hasSigned = false;
+
+      const i18n = {
+        en: {
+          headerTitle: 'Work order sign-off',
+          checklistBadge: '4 / 4 Verified',
+          beforeLabel: 'Before · 08:14',
+          afterLabel: 'After · 10:28',
+          stockUsedLabel: 'Stock used',
+          notesLabel: 'Field note (original preserved)',
+          signTitle: 'Customer sign-off',
+          sigPending: 'Signature required',
+          sigDone: 'Signed',
+          clientLabel: 'Site contact name',
+          drawHint: 'Sign inside box',
+          clearBtn: 'Clear',
+          completeBtn: 'Complete & queue sync',
+          completedBtn: 'Queued for offline sync'
+        },
+        fr: {
+          headerTitle: 'Clôture & signature client',
+          checklistBadge: '4 / 4 Vérifié',
+          beforeLabel: 'Avant · 08:14',
+          afterLabel: 'Après · 10:28',
+          stockUsedLabel: 'Stock consommé',
+          notesLabel: 'Note terrain (originale conservée)',
+          signTitle: 'Signature client / site',
+          sigPending: 'Signature requise',
+          sigDone: 'Signé',
+          clientLabel: 'Nom du responsable site',
+          drawHint: 'Signer dans le cadre',
+          clearBtn: 'Effacer',
+          completeBtn: 'Clôturer & mettre en file',
+          completedBtn: 'Ajouté à la file hors ligne'
+        }
+      };
+
+      const canvas = document.getElementById('sig-canvas');
+      const ctx = canvas.getContext('2d');
+      const sigBadge = document.getElementById('sig-status-badge');
+      let drawing = false;
+
+      ctx.strokeStyle = '#00142F';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function startDraw(e) {
+        drawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        if (!hasSigned) {
+          hasSigned = true;
+          sigBadge.textContent = i18n[lang].sigDone;
+          sigBadge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-success-container text-on-success-container font-label text-label-sm';
+        }
+      }
+
+      function endDraw() {
+        drawing = false;
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: true });
+      canvas.addEventListener('touchmove', moveDraw, { passive: true });
+      window.addEventListener('touchend', endDraw);
+
+      document.getElementById('clear-sig-btn').addEventListener('click', function () {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasSigned = false;
+        sigBadge.textContent = i18n[lang].sigPending;
+        sigBadge.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm';
+      });
+
+      document.getElementById('complete-wo-btn').addEventListener('click', function () {
+        const label = document.getElementById('complete-wo-label');
+        label.textContent = i18n[lang].completedBtn;
+        setTimeout(function () {
+          label.textContent = i18n[lang].completeBtn;
+        }, 2000);
+      });
+
+      document.querySelectorAll('.wo-lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          lang = btn.dataset.lang;
+          document.querySelectorAll('.wo-lang-btn').forEach(function (b) {
+            const active = b.dataset.lang === lang;
+            b.className = active
+              ? 'wo-lang-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-sm'
+              : 'wo-lang-btn px-gutter-sm py-gutter-xs rounded-sm text-light-on-primary font-label text-label-sm';
+          });
+          const dict = i18n[lang];
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.dataset.i18n;
+            if (key === 'sigPending' && hasSigned) {
+              el.textContent = dict.sigDone;
+            } else if (dict[key]) {
+              el.textContent = dict[key];
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
