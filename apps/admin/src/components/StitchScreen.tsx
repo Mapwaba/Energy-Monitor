@@ -200,6 +200,7 @@ export function StitchScreen({ routeKey }: StitchScreenProps) {
       if (brandText) {
         brandText.querySelectorAll<HTMLElement>('*').forEach((el) => {
           if (el.children.length === 0 && /enegry\s*monitor|energy\s*monitor/i.test(el.textContent ?? '')) {
+            el.removeAttribute('data-i18n');
             el.textContent = (el.textContent ?? '').replace(/enegry\s*monitor|energy\s*monitor/gi, 'KingField-360');
           }
         });
