@@ -1,8 +1,9 @@
 {
   "expo": {
-    "name": "Enegry Monitor Technician",
+    "name": "KingField-360",
     "slug": "enegry-monitor-technician",
     "version": "0.1.0",
+    "icon": "./assets/kingtech-logo.jpg",
     "orientation": "default",
     "scheme": "enegry-technician",
     "userInterfaceStyle": "light",

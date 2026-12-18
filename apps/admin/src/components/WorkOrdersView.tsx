@@ -473,10 +473,14 @@ export default function WorkOrdersView() {
       <aside className="wo-sidebar">
         <div className="wo-brand-row">
           <div className="wo-brand">
-            <div className="wo-logo">EM</div>
+            <img
+              src="/kingtech-logo.jpg"
+              alt="KingTech Energies"
+              style={{ width: 36, height: 36, borderRadius: 8, objectFit: 'cover', flexShrink: 0 }}
+            />
             {!collapsed && (
               <div>
-                <div className="wo-brand-title">Enegry Monitor</div>
+                <div className="wo-brand-title">KingField-360</div>
                 <div className="wo-brand-sub">KingTech Energie SARL</div>
               </div>
             )}

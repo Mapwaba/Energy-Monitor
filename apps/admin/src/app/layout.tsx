@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 
 export const metadata: Metadata = {
-  title: 'Enegry Monitor — KingTech Energie SARL Admin Panel',
+  title: 'KingField-360 — KingTech Energie SARL Admin Panel',
   description: 'Bilingual Field Service Management & CMDB Administration Portal',
 };
 

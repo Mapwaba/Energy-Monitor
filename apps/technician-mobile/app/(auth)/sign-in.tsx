@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Image,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -41,9 +42,16 @@ export default function SignInScreen() {
       <ScrollView contentContainerStyle={[styles.container, isTablet && styles.containerTablet]}>
         <View style={styles.card}>
           <View style={styles.topRow}>
-            <View>
-              <Text style={styles.brand}>Enegry Monitor</Text>
-              <Text style={styles.subBrand}>KingTech Energie SARL</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <Image
+                source={require('../../assets/kingtech-logo.jpg')}
+                style={{ width: 42, height: 42, borderRadius: 8 }}
+                resizeMode="cover"
+              />
+              <View>
+                <Text style={styles.brand}>KingField-360</Text>
+                <Text style={styles.subBrand}>KingTech Energie SARL</Text>
+              </View>
             </View>
             <View style={styles.langSwitch}>
               <Pressable
@@ -103,9 +111,25 @@ export default function SignInScreen() {
 
           <Pressable style={styles.primaryBtn} onPress={handleSignIn}>
             <Text style={styles.primaryBtnText}>
-              {fr ? 'Accéder à l’aperçu UI' : 'Enter UI Preview'}
+              {fr ? 'Connexion (aperçu)' : 'Sign In (Preview)'}
             </Text>
           </Pressable>
+
+          <View style={styles.demoBox}>
+            <Text style={styles.demoTitle}>
+              {fr ? 'MODE APERÇU DÉMO (UI locale uniquement)' : 'DEMO PREVIEW MODE (Local UI Only)'}
+            </Text>
+            <Text style={styles.demoDesc}>
+              {fr
+                ? 'Session de démonstration sans authentification réelle ni jeton de sécurité.'
+                : 'Demonstration session only — no real authentication or security session is created.'}
+            </Text>
+            <Pressable style={styles.demoBtn} onPress={() => router.replace('/(tabs)')}>
+              <Text style={styles.demoBtnText}>
+                {fr ? 'Entrer en mode démo' : 'Enter Demo Preview'}
+              </Text>
+            </Pressable>
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -164,4 +188,21 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   primaryBtnText: { color: '#FFFFFF', fontSize: 15, fontWeight: '600' },
+  demoBox: {
+    marginTop: 16,
+    padding: 12,
+    borderRadius: 10,
+    backgroundColor: '#FFFBEB',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+  },
+  demoTitle: { fontSize: 11, fontWeight: '700', color: '#92400E', marginBottom: 4 },
+  demoDesc: { fontSize: 12, color: '#78350F', marginBottom: 10, lineHeight: 16 },
+  demoBtn: {
+    backgroundColor: '#00142F',
+    borderRadius: 8,
+    paddingVertical: 11,
+    alignItems: 'center',
+  },
+  demoBtnText: { color: '#FFFFFF', fontSize: 13, fontWeight: '600' },
 });
