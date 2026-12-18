@@ -185,26 +185,6 @@ export function StitchScreen({ routeKey }: StitchScreenProps) {
     if (aside && !doc.getElementById('em-drawer-backdrop')) {
       doc.title = doc.title.replace(/enegry\s*monitor|energy\s*monitor/gi, 'KingField-360');
 
-      // Apply KingTech Energies logo & KingField-360 brand name in Stitch sidebar
-      const brandIcon = aside.querySelector<HTMLElement>('div > div > div:first-child');
-      if (brandIcon) {
-        brandIcon.style.background = 'transparent';
-        brandIcon.style.padding = '0';
-        brandIcon.innerHTML =
-          '<img src="/kingtech-logo.jpg" alt="KingTech Energies" style="width:32px;height:32px;border-radius:8px;object-fit:cover;display:block;" />';
-      }
-
-      // Tag brand text wrapper so collapsed mode hides only text, keeping hub icon visible
-      const brandText = aside.querySelector<HTMLElement>('div > div > div:nth-child(2)');
-      brandText?.classList.add('em-brand-text');
-      if (brandText) {
-        brandText.querySelectorAll<HTMLElement>('*').forEach((el) => {
-          if (el.children.length === 0 && /enegry\s*monitor|energy\s*monitor/i.test(el.textContent ?? '')) {
-            el.removeAttribute('data-i18n');
-            el.textContent = (el.textContent ?? '').replace(/enegry\s*monitor|energy\s*monitor/gi, 'KingField-360');
-          }
-        });
-      }
       const footer = aside.querySelector<HTMLElement>(':scope > div:last-child');
       if (footer && footer.querySelectorAll('span').length > 0 && !footer.querySelector('nav')) {
         footer.classList.add('em-user-footer');
@@ -215,6 +195,16 @@ export function StitchScreen({ routeKey }: StitchScreenProps) {
         headerRow.style.display = 'flex';
         headerRow.style.alignItems = 'center';
         headerRow.style.justifyContent = 'space-between';
+        headerRow.style.gap = '8px';
+        headerRow.innerHTML = `
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <img src="/kingtech-logo.jpg" alt="KingTech Energies" style="width:34px;height:34px;border-radius:8px;object-fit:cover;flex-shrink:0;" />
+            <div class="em-brand-text" style="min-width:0;">
+              <div style="color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.2;white-space:nowrap;">KingField-360</div>
+              <div style="color:#94A3B8;font-size:11px;line-height:1.2;white-space:nowrap;">Operations &amp; FSM</div>
+            </div>
+          </div>
+        `;
 
         // Desktop collapse/expand button
         const collapseBtn = doc.createElement('button');
