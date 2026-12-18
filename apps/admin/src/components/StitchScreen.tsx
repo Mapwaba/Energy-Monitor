@@ -183,9 +183,27 @@ export function StitchScreen({ routeKey }: StitchScreenProps) {
     // 2. Wire desktop sidebar collapse + mobile/tablet drawer controls
     const aside = doc.querySelector<HTMLElement>('body > div[data-stitch-vh] > aside[data-stitch-vh]');
     if (aside && !doc.getElementById('em-drawer-backdrop')) {
+      doc.title = doc.title.replace(/enegry\s*monitor|energy\s*monitor/gi, 'KingField-360');
+
+      // Apply KingTech Energies logo & KingField-360 brand name in Stitch sidebar
+      const brandIcon = aside.querySelector<HTMLElement>('div > div > div:first-child');
+      if (brandIcon) {
+        brandIcon.style.background = 'transparent';
+        brandIcon.style.padding = '0';
+        brandIcon.innerHTML =
+          '<img src="/kingtech-logo.jpg" alt="KingTech Energies" style="width:32px;height:32px;border-radius:8px;object-fit:cover;display:block;" />';
+      }
+
       // Tag brand text wrapper so collapsed mode hides only text, keeping hub icon visible
       const brandText = aside.querySelector<HTMLElement>('div > div > div:nth-child(2)');
       brandText?.classList.add('em-brand-text');
+      if (brandText) {
+        brandText.querySelectorAll<HTMLElement>('*').forEach((el) => {
+          if (el.children.length === 0 && /enegry\s*monitor|energy\s*monitor/i.test(el.textContent ?? '')) {
+            el.textContent = (el.textContent ?? '').replace(/enegry\s*monitor|energy\s*monitor/gi, 'KingField-360');
+          }
+        });
+      }
       const footer = aside.querySelector<HTMLElement>(':scope > div:last-child');
       if (footer && footer.querySelectorAll('span').length > 0 && !footer.querySelector('nav')) {
         footer.classList.add('em-user-footer');
