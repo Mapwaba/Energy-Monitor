@@ -63,7 +63,7 @@ const RESPONSIVE_SHELL_CSS = `
   @media (min-width: 1024px) {
     body > div[data-stitch-vh] > aside[data-stitch-vh] {
       min-height: 100dvh !important;
-      width: 240px !important;
+      width: 268px !important;
       transition: width 160ms ease-out;
     }
     body.em-sidebar-collapsed > div[data-stitch-vh] > aside[data-stitch-vh] {

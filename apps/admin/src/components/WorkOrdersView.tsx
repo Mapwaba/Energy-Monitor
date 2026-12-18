@@ -187,7 +187,7 @@ export default function WorkOrdersView() {
           overflow-x: hidden;
         }
         .wo-sidebar {
-          width: ${collapsed ? '76px' : '240px'};
+          width: ${collapsed ? '76px' : '268px'};
           min-height: 100dvh;
           background: #00142F;
           color: #FFFFFF;
